@@ -67,6 +67,11 @@ class TestUiFrames(unittest.TestCase):
   def test_mici_settings(self):
     self._check("mici", "settings/", 50)
 
+  def test_christmas_preview_renders_and_saves_without_selecting_a_theme(self):
+    for family in ("tici", "mici"):
+      with self.subTest(family=family):
+        self._check(family, "settings/christmas preview/", 2)
+
   def test_mici_home_pages(self):
     # the page order, the Driving Models page in each state, the page gone while in view, its tap
     self._check("mici", "home/", 1 + 6 + 1 + 1)

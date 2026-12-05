@@ -57,6 +57,7 @@ class VisualsLayoutMici(NavScroller):
     # Auto seasonal: date-driven pack during holiday weeks; the manual Theme
     # selection above still applies outside those windows.
     self.theme_auto_seasonal = BigParamControlBP("Auto Seasonal Theme", theme_pack.AUTO_PARAM_KEY)
+    self.christmas_theme_preview = BigParamControlBP("Christmas Theme (Preview)", "BPChristmasThemePreview")
     self.hide_fade = BigParamControlBP("Hide Onroad Fade", "mici_hide_onroad_fade")
     self.hide_border = BigParamControlBP("Hide Onroad Border", "BPHideOnroadBorder")
     self.hide_camera_view = BigParamControlBP("Minimal Driving View", "BPHideCameraView")
@@ -83,6 +84,7 @@ class VisualsLayoutMici(NavScroller):
       self.rainbow_mode,
       self.theme_pack_sel,
       self.theme_auto_seasonal,
+      self.christmas_theme_preview,
       self.hide_fade,
       self.hide_border,
       self.hide_camera_view,
@@ -102,6 +104,7 @@ class VisualsLayoutMici(NavScroller):
       ("BPHideOnroadBorder", self.hide_border),
       ("BPHideCameraView", self.hide_camera_view),
       ("BPThemeAutoSeasonal", self.theme_auto_seasonal),
+      ("BPChristmasThemePreview", self.christmas_theme_preview),
       ("BPRainbowLines", self.rainbow_lane_lines),
       ("ShowBlindspotOverlay", self.show_blindspot_ui),
       ("ShowBrakeStatus", self.show_brake_status),
