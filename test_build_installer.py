@@ -1,9 +1,21 @@
 import unittest
+from pathlib import Path
+from unittest.mock import patch
 
-from build_installer import build, replace_slot
+from build_installer import build, download_base, replace_slot
 
 
 class TestInstaller(unittest.TestCase):
+    @patch("build_installer.subprocess.run")
+    def test_requests_installer_for_modern_agnos(self, run) -> None:
+        download_base(Path("base"))
+        command = run.call_args.args[0]
+        self.assertEqual(command[command.index("-A") + 1], "AGNOSSetup-19.9")
+        self.assertEqual(
+            command[command.index("-H") + 1], "X-openpilot-device-type: tizi"
+        )
+        self.assertTrue(run.call_args.kwargs["check"])
+
     def test_preserves_binary_layout(self) -> None:
         slot = b"old?          "
         data = b"\x01prefix\0" + slot + b"\0suffix\xff"

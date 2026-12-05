@@ -2,14 +2,35 @@
 
 import argparse
 import hashlib
+import subprocess
+import tempfile
 from pathlib import Path
 
 BASE_URL = "https://installer.comma.ai/BluePilotDev/bp-7.1"
-BASE_SHA256 = "ac22030c83d5fad5a7d8216c45c7c444eea818745a9287ff56c6ffc8462c90cc"
+BASE_SHA256 = "fe355bf9ff333748ca3a0a9deea5de32b9ab83dbd36a6c9f820ff0d5482bec8b"
 SOURCE_REPO = b"https://github.com/BluePilotDev/openpilot.git?" + b" " * 59
 SOURCE_BRANCH = b"bp-7.1?" + b" " * 66
 TARGET_REPO = b"https://github.com/nguyendon/bluepilot.git"
 TARGET_BRANCH = b"bp-christmas-preview"
+
+
+def download_base(destination: Path) -> None:
+    subprocess.run(
+        [
+            "curl",
+            "-fLsS",
+            "--max-time",
+            "60",
+            "-A",
+            "AGNOSSetup-19.9",
+            "-H",
+            "X-openpilot-device-type: tizi",
+            "-o",
+            str(destination),
+            BASE_URL,
+        ],
+        check=True,
+    )
 
 
 def replace_slot(data: bytes, old: bytes, new: bytes) -> bytes:
@@ -32,10 +53,16 @@ def build(data: bytes) -> bytes:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("base", type=Path)
     parser.add_argument("output", type=Path)
+    parser.add_argument("--base", type=Path, help="Use a previously downloaded base")
     args = parser.parse_args()
-    data = build(args.base.read_bytes())
+    if args.base is not None:
+        data = build(args.base.read_bytes())
+    else:
+        with tempfile.TemporaryDirectory() as directory:
+            base = Path(directory) / "base"
+            download_base(base)
+            data = build(base.read_bytes())
     args.output.write_bytes(data)
     args.output.chmod(0o755)
     print(f"{hashlib.sha256(data).hexdigest()}  {args.output.name}")
