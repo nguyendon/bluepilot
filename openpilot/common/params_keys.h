@@ -367,7 +367,6 @@ inline static std::unordered_map<std::string, ParamKeyAttributes> keys = {
     {"BPRadRacerTheme", {PERSISTENT | BACKUP, BOOL, "0"}},
     {"BPThemePack", {PERSISTENT | BACKUP, STRING}},
     {"BPThemeAutoSeasonal", {PERSISTENT | BACKUP, BOOL, "0"}},
-    {"BPChristmasThemePreview", {PERSISTENT | BACKUP, BOOL, "0"}},
     {"BPRainbowLines", {PERSISTENT | BACKUP, BOOL, "0"}},
     {"BPShowConfidenceBall", {PERSISTENT | BACKUP, BOOL, "1"}},
     {"BPAnimateSteeringWheel", {PERSISTENT | BACKUP, BOOL, "1"}},

@@ -566,7 +566,6 @@ def main() -> None:
         put(k, v)
     reset_theme_caches()
     draw(layout, 5)
-    draw_christmas_theme_preview(layout, draw, attempt)
     draw_driving_models(layout, draw, attempt, calls, wrap, feed)
     if FAMILY == "tici":
       draw_tici_settings(layout, draw, attempt, calls)
@@ -725,53 +724,6 @@ def draw_driving_models(layout, draw, attempt, calls, wrap, feed) -> None:
       finally:
         gui_app.pop_widgets_to(layout, instant=True)
     attempt("home/driving models page tap opens the Models panel", tap_opens_models)
-
-
-def draw_christmas_theme_preview(layout, draw, attempt) -> None:
-  from openpilot.common.params import Params
-  from openpilot.system.ui.lib.application import MousePos
-
-  params = Params()
-  key = "BPChristmasThemePreview"
-  previous = params.get(key)
-  theme_before = (params.get("BPThemePack"), params.get("BPThemeAutoSeasonal"))
-  if FAMILY == "tici":
-    from openpilot.selfdrive.ui.layouts.main import MainState, PanelType
-    layout.open_settings(PanelType.BLUEPILOT)
-    page = layout._layouts[MainState.SETTINGS]._panels[PanelType.BLUEPILOT].instance
-    control = page._christmas_theme_preview
-    toggle = control.action_item.toggle
-  else:
-    from openpilot.selfdrive.ui.bp.mici.layouts.settings.visuals_mici import VisualsLayoutMici
-    page = VisualsLayoutMici()
-    control = toggle = page.christmas_theme_preview
-
-  def checked():
-    return toggle.get_state() if FAMILY == "tici" else toggle._checked
-
-  try:
-    for state in (False, True):
-      def run(state=state):
-        params.put_bool(key, state, block=True)
-        page._update_toggles()
-        assert checked() == state, "saved preference did not refresh in the menu"
-        draw(control, 3)
-        toggle._handle_mouse_release(MousePos(0, 0))
-        deadline = time.monotonic() + 1
-        while params.get_bool(key) == state:
-          assert time.monotonic() < deadline, "tapping the toggle did not save the preference"
-          time.sleep(0.01)
-        page._update_toggles()
-        assert checked() != state, "the new preference did not survive refresh"
-        draw(control, 3)
-        assert (params.get("BPThemePack"), params.get("BPThemeAutoSeasonal")) == theme_before
-      attempt(f"settings/christmas preview/{'on' if state else 'off'}", run)
-  finally:
-    if previous is None:
-      params.remove(key)
-    else:
-      params.put(key, previous, block=True)
-    page._update_toggles()
 
 
 def draw_tici_settings(layout, draw, attempt, calls) -> None:

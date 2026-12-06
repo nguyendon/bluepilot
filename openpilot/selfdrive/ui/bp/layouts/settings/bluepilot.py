@@ -90,7 +90,6 @@ class BluePilotLayout(Widget):
       ("BPDisableLaneLineStatusColor", self._disable_lane_line_status_color),
       ("BPHideCameraView", self._hide_camera_view),
       ("BPRainbowLines", self._rainbow_lane_lines),
-      ("BPChristmasThemePreview", self._christmas_theme_preview),
       ("ShowBlindspotOverlay", self._show_blindspot),
       ("ShowBrakeStatus", self._show_brake_status),
       ("BPHideOnroadBorder", self._hide_onroad_border),
@@ -238,13 +237,6 @@ class BluePilotLayout(Widget):
       initial_state=self._safe_get_bool(self._params, "BPThemeAutoSeasonal"),
       callback=lambda state: self._toggle_callback(state, "BPThemeAutoSeasonal"),
       icon="warning.png"
-    )
-
-    self._christmas_theme_preview = toggle_item(
-      lambda: tr("Christmas Theme (Preview)"),
-      lambda: tr("Save your preference for a future Christmas theme. This toggle has no visual effect yet."),
-      initial_state=self._safe_get_bool(self._params, "BPChristmasThemePreview"),
-      callback=lambda state: self._toggle_callback(state, "BPChristmasThemePreview"),
     )
 
     # BluePilot: Restore BP 6.0 presets and add a custom wheel/HEX picker.
@@ -811,7 +803,6 @@ class BluePilotLayout(Widget):
         self._hide_camera_view,
         self._theme_pack_btn,
         self._theme_auto_seasonal,
-        self._christmas_theme_preview,
         self._model_path_color,
         self._rainbow_lane_lines,
         self._show_blindspot,
